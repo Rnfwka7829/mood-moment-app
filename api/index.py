@@ -22,3 +22,9 @@ def report(body:dict):
  if not body:return {'empty':True}
  df,s=analyze_data(body); figs=generate_chart(df,s)
  return {'mean':float(s['mean']),'std':float(s['std']),'max':int(s['max']),'min':int(s['min']),'counts':len(df),'ratio':s['ratio'].to_dict(),'by_day':s['by_day'].to_dict(),'by_month':s['by_month'].to_dict(),'charts':[json.loads(f.to_json()) for f in figs],'logs':['analyze_data','generate_chart']}
+from pathlib import Path
+from fastapi.responses import HTMLResponse
+
+@app.get("/", response_class=HTMLResponse)
+def home():
+    return (Path(__file__).resolve().parent.parent / "index.html").read_text(encoding="utf-8")
